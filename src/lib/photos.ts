@@ -35,8 +35,8 @@ export const slots = {
 };
 
 /**
- * Photos verticales où l'on voit une personne au travail : affichées en
- * grand dans les galeries (deux rangées de haut).
+ * Photos verticales (souvent une personne au travail) : affichées en grand
+ * dans les galeries, sur deux rangées de haut, sans être recadrées en paysage.
  */
 const TALL_PHOTOS = new Set([
   "domaine-maconnerie-1",
@@ -45,6 +45,8 @@ const TALL_PHOTOS = new Set([
   "domaine-amenagements-exterieurs-10",
   "domaine-pelles-araignees-2",
   "domaine-genie-civil-17",
+  "chantier-chalet-ausserberg-1",
+  "chantier-chalet-ausserberg-2",
 ]);
 
 export function isTallPhoto(slot: string): boolean {

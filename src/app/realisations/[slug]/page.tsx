@@ -43,6 +43,42 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
     ...(coverSrc ? [{ slot: slots.projectCover(project.slug), src: coverSrc }] : []),
   ];
 
+  // Deux formats de fiche : « chiffres » (quantités mises en avant) ou
+  // « photos » (pas de chiffres, les photos passent juste après l'en-tête).
+  const photoLed = project.format === "photos";
+
+  const gallerySection = (
+        <section>
+          <div className="container-wide py-14 sm:py-20 lg:py-24">
+            <SectionHeading title={photoLed ? "Le chantier en images" : "Photos du chantier"} />
+            {gallery.length > 0 ? (
+              <div className="mt-8 sm:mt-12">
+                <Gallery
+                  title={project.title}
+                  images={gallery.map((image, i) => ({
+                    src: image.src,
+                    alt: `${project.title}, photo ${i + 1}`,
+                    position: project.galleryFocus?.[i + 1],
+                    tall: isTallPhoto(image.slot),
+                  }))}
+                />
+              </div>
+            ) : (
+              <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {[1, 2, 3].map((n) => (
+                  <Photo
+                    key={n}
+                    slot={slots.projectGallery(project.slug, n)}
+                    label={`${project.title}, photo ${n}`}
+                    aspect="video"
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+  );
+
   const bandItems = project.highlights ?? [...categories, project.location, ...(project.year ? [project.year] : [])];
 
   // Mêmes rubriques que les fiches de référence papier de l'entreprise.
@@ -99,8 +135,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
       {/* 2. BANDEAU DE MARQUE */}
       <BrandBand items={bandItems} />
 
-      {/* 3. CHIFFRES PHARES */}
-      {project.stats && project.stats.length > 0 ? (
+      {/* 3. GALERIE (fiche photos) OU CHIFFRES PHARES (fiche chiffres) */}
+      {photoLed ? gallerySection : null}
+      {!photoLed && project.stats && project.stats.length > 0 ? (
         <section>
           <div className="container-wide py-14 sm:py-20 lg:py-24">
             <SectionHeading
@@ -123,7 +160,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <div className="container-wide flex flex-wrap gap-10 py-14 sm:gap-14 sm:py-20 lg:gap-16 lg:py-28">
           <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-10 sm:gap-14">
             <Reveal className="flex flex-col gap-5">
-              <SectionLabel>Le contexte</SectionLabel>
+              <SectionLabel>{photoLed ? "Le projet" : "Le contexte"}</SectionLabel>
               {project.context.map((paragraph, i) =>
                 i === 0 ? (
                   <p key={i} className="stretch-90 font-display text-[21px] font-semibold leading-[1.3] sm:text-[28px]">
@@ -180,36 +217,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
-      {/* 5. GALERIE */}
-      <section>
-        <div className="container-wide py-14 sm:py-20 lg:py-24">
-          <SectionHeading title="Photos du chantier" />
-          {gallery.length > 0 ? (
-            <div className="mt-8 sm:mt-12">
-              <Gallery
-                title={project.title}
-                images={gallery.map((image, i) => ({
-                  src: image.src,
-                  alt: `${project.title}, photo ${i + 1}`,
-                  position: project.galleryFocus?.[i + 1],
-                  tall: isTallPhoto(image.slot),
-                }))}
-              />
-            </div>
-          ) : (
-            <div className="mt-8 sm:mt-12 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              {[1, 2, 3].map((n) => (
-                <Photo
-                  key={n}
-                  slot={slots.projectGallery(project.slug, n)}
-                  label={`${project.title}, photo ${n}`}
-                  aspect="video"
-                />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
+      {/* 5. GALERIE (fiche avec chiffres : après le texte) */}
+      {photoLed ? null : gallerySection}
 
       {/* 6. DOMAINES MOBILISÉS */}
       {mobilizedServices.length > 0 ? (

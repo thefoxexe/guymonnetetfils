@@ -2,6 +2,14 @@ export type ProjectStat = { value: string; label: string };
 
 export type Project = {
   slug: string;
+  /**
+   * Format de la fiche :
+   * - "chiffres" (par défaut) : chiffres phares en tête, pour les gros chantiers
+   *   (longueurs, volumes, tonnages…) ;
+   * - "photos" : pas de chiffres, la galerie passe juste après l'en-tête et le
+   *   texte reste court. Pour une villa, un chalet, une halle…
+   */
+  format?: "chiffres" | "photos";
   title: string;
   location: string;
   year?: string;
@@ -102,6 +110,33 @@ export const projects: Project[] = [
     todo: "TODO: VALIDATION CLIENT : fiche à compléter (période, maître d'ouvrage, direction des travaux, montant, chiffres, description) et domaines à confirmer.",
   },
   {
+    slug: "chalet-ausserberg",
+    format: "photos",
+    title: "Chalet à Ausserberg",
+    location: "Ausserberg",
+    year: "2026",
+    period: "?",
+    client: "?",
+    highlights: ["Maçonnerie", "Murs en béton", "Terrassement", "Ausserberg"],
+    summary: "Murs en béton coulés sur place contre un ancien chalet en madriers, au cœur du village.",
+    seoTitle: "Chalet à Ausserberg : maçonnerie et béton | Guy Monnet & Fils",
+    seoDescription:
+      "Chalet à Ausserberg : terrassement, coffrage et bétonnage des murs contre un ancien chalet en madriers, par Guy Monnet & Fils SA.",
+    heroImageLabel: "Le chalet d'Ausserberg vu du ciel",
+    context: [
+      "Au milieu des vieux raccards d'Ausserberg, nous avons construit les murs en béton du chalet, collés à une bâtisse en madriers et sur un terrain en pente.",
+      "? Description du projet à compléter.",
+    ],
+    works: [
+      "Terrassement de la fouille",
+      "Coffrage des murs",
+      "Bétonnage à la pompe",
+      "? Autres travaux à compléter",
+    ],
+    services: ["maconnerie"],
+    todo: "TODO: VALIDATION CLIENT : période (photos de mars à mai 2026), maître d'ouvrage, description et travaux à confirmer ; domaines à confirmer (maçonnerie, terrassement ?).",
+  },
+  {
     slug: "chalet-la-tzoumaz",
     title: "Chalet à La Tzoumaz",
     location: "La Tzoumaz",
@@ -189,6 +224,28 @@ export const projects: Project[] = [
     ],
     services: ["maconnerie", "terrassement"],
     todo: "TODO: VALIDATION CLIENT : période exacte (photos d'avril 2024), maître d'ouvrage, direction des travaux, montant et description à compléter ; domaines à confirmer.",
+  },
+  {
+    slug: "halle-favre",
+    format: "photos",
+    title: "Halle Favre",
+    location: "?",
+    year: "2023",
+    period: "?",
+    client: "?",
+    highlights: ["Terrassement", "Plateforme", "Halle artisanale"],
+    summary: "Terrassement et préparation de la plateforme d'une halle artisanale, au milieu des vergers.",
+    seoTitle: "Halle Favre : terrassement | Guy Monnet & Fils",
+    seoDescription:
+      "Halle Favre : terrassement et préparation de la plateforme d'une halle artisanale, réalisés par Guy Monnet & Fils SA en 2023.",
+    heroImageLabel: "La halle Favre terminée",
+    context: [
+      "Nous avons préparé le terrain de la halle, entourée de vergers, de la fouille jusqu'à la plateforme prête pour les finitions.",
+      "? Description du projet à compléter.",
+    ],
+    works: ["Terrassement", "Préparation de la plateforme", "? Autres travaux à compléter"],
+    services: ["terrassement"],
+    todo: "TODO: VALIDATION CLIENT : lieu, période (photos de septembre 2023), maître d'ouvrage, description et travaux à confirmer ; domaines à confirmer (terrassement, aménagements extérieurs ?).",
   },
   {
     slug: "station-phytosanitaire-saxon",

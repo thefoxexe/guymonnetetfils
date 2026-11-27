@@ -129,6 +129,16 @@ il suffit d'ajouter une entrée dans le tableau `services` ou `projects`,
 le template génère automatiquement la page à la bonne URL
 (`generateStaticParams`).
 
+Une réalisation a deux formats de fiche (champ `format`) :
+
+- `"chiffres"` (par défaut) : chiffres phares en tête (longueurs, volumes,
+  tonnages), pour les gros chantiers de génie civil ;
+- `"photos"` : pas de chiffres, la galerie passe juste après l'en-tête et le
+  texte reste court, pour une villa, un chalet, une halle…
+
+Pour chaque nouvelle référence, demander au client quel format il veut s'il
+ne l'a pas précisé.
+
 ## Contenu et exactitude des faits
 
 Ce site a été construit à partir du contenu réel de l'ancien site
