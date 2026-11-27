@@ -18,7 +18,7 @@ function packOnce(
   order: number[],
   cols: number,
   withBig: boolean
-): { cells: Cell[]; holes: number } {
+): { cells: Cell[]; holes: number; stretched: boolean } {
   const grid: boolean[][] = [];
   const used = (r: number, c: number) => Boolean(grid[r]?.[c]);
   const free = (r: number, c: number, w: number, h: number) => {
@@ -58,7 +58,7 @@ function packOnce(
   const inLast = cells.filter((c, i) => c.row === last && c.h === 1 && !images[i]!.tall);
   if (inLast.length === 1 && grid[last]!.filter(Boolean).length === 1) {
     Object.assign(inLast[0]!, { col: 0, w: cols, h: 2 });
-    return { cells, holes: 0 };
+    return { cells, holes: 0, stretched: true };
   }
   for (let c = 0; c < cols; c++) {
     if (used(last, c) || last === 0) continue;
@@ -78,7 +78,8 @@ function packOnce(
     }
   }
   const holes = grid.reduce((n, row) => n + row.filter((x) => !x).length, 0);
-  return { cells, holes };
+  // Photo étalée sur toute la largeur (cas d'une grande case élargie).
+  return { cells, holes, stretched: cols > 1 && cells.some((k) => k.w === cols) };
 }
 
 /**
@@ -90,6 +91,8 @@ function packOnce(
 function pack(images: GalleryImage[], cols: number): Cell[] {
   if (images.length === 1) return [{ col: 0, row: 0, w: cols, h: 2 }];
   const base = images.map((_, i) => i);
+  // Une photo seule étalée sur toute la largeur paraît démesurée : on préfère
+  // tout autre agencement sans trou (cost +50).
   let best = { cells: [] as Cell[], holes: Infinity, cost: Infinity };
   // Sans grande case en dernier recours (cost +100) : utile quand il y a
   // surtout des photos verticales.
@@ -104,7 +107,7 @@ function pack(images: GalleryImage[], cols: number): Cell[] {
     }
     for (const { order, moved } of orders) {
       const result = packOnce(images, order, cols, withBig);
-      const cost = moved + (withBig ? 0 : 100);
+      const cost = moved + (withBig ? 0 : 100) + (result.stretched ? 50 : 0);
       if (result.holes < best.holes || (result.holes === best.holes && cost < best.cost)) {
         best = { ...result, cost };
       }
