@@ -13,10 +13,10 @@ import { SectionHeading, SectionLabel } from "@/components/SectionHeading";
 import { Carousel } from "@/components/Carousel";
 import { Gallery } from "@/components/Gallery";
 import { ServiceCard } from "@/components/ServiceCard";
-import { services, getServiceBySlug } from "@/data/services";
+import { services, getServiceBySlug, servicePhotoContext } from "@/data/services";
 import { projects } from "@/data/projects";
 import { buildMetadata, serviceJsonLd } from "@/lib/seo";
-import { isTallPhoto, photoSrc, serviceIllustrations, slots } from "@/lib/photos";
+import { isTallPhoto, photoAlt, photoSrc, serviceIllustrations, slots } from "@/lib/photos";
 
 export function generateStaticParams() {
   return services.map((service) => ({ slug: service.slug }));
@@ -29,6 +29,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     title: service.seoTitle,
     description: service.seoDescription,
     path: `/services/${service.slug}/`,
+    imageSlot: slots.serviceCover(service.slug),
   });
 }
 
@@ -117,7 +118,11 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             ) : null}
           </>
         }
-        background={{ slot: slots.serviceCover(service.slug), label: service.heroImageLabel }}
+        background={{
+          slot: slots.serviceCover(service.slug),
+          label: service.heroImageLabel,
+          context: servicePhotoContext(service),
+        }}
       />
 
       {/* 2. BANDEAU DE MARQUE */}
@@ -226,7 +231,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                 title={service.name}
                 images={illustrations.map(({ slot, src }, i) => ({
                   src,
-                  alt: `${service.name}, photo ${i + 1}`,
+                  alt: photoAlt(slot, servicePhotoContext(service), `${service.name}, photo ${i + 1}`),
                   tall: isTallPhoto(slot),
                 }))}
               />
@@ -338,6 +343,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           name: service.name,
           description: service.seoDescription,
           path: `/services/${service.slug}/`,
+          images: illustrations.map((photo) => photo.src),
         })}
       />
     </>

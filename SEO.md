@@ -71,10 +71,14 @@ section 8 du cahier des charges.
 Implémentées via `src/lib/seo.ts` + `src/components/JsonLd.tsx` :
 
 - **Organization** + **LocalBusiness** (`GeneralContractor`) +
-  **WebSite** : injectées globalement dans `src/app/layout.tsx`.
+  **WebSite** : injectées globalement dans `src/app/layout.tsx`, avec photo,
+  logo, fondateur, année de fondation et lien Instagram (`sameAs`).
 - **BreadcrumbList** : injectée automatiquement par le composant
   `Breadcrumb`, présent sur toutes les pages sauf l'accueil.
-- **Service** : injectée sur chaque page `/services/[slug]/`.
+- **Service** : injectée sur chaque page `/services/[slug]/`, avec les
+  photos du domaine.
+- **CreativeWork** : injectée sur chaque page `/realisations/[slug]/`, avec
+  lieu, année, domaines et photos du chantier.
 
 Toutes les données reflètent le contenu réellement visible sur la page (nom,
 description, adresse) — aucun faux avis, aucune fausse note n'est généré.
@@ -90,29 +94,25 @@ définitif (non déterminable depuis le code applicatif seul).
 
 ## Sitemap et robots
 
-- `src/app/sitemap.ts` génère `/sitemap.xml` avec uniquement les pages
-  indexables (accueil, entreprise, services + 11 pages service,
-  réalisations + pages réalisation, équipe, contact, mentions légales,
-  confidentialité).
+- `src/app/sitemap.xml/route.ts` génère `/sitemap.xml` avec les pages
+  indexables et, pour chacune, ses photos (extension image de Google) :
+  les photos des chantiers sont ainsi proposées à Google Images.
 - `src/app/robots.ts` génère `/robots.txt`, autorise tout le crawl utile et
   référence le sitemap.
 
 ## Images
 
-Aucune image stock n'est utilisée. Les emplacements photo utilisent le
-composant `PhotoPlaceholder`, avec :
-
-- un `alt`/`aria-label` descriptif dès la conception (ex. « Chantier du
-  Torrent du Lué : route en réfection et pose de conduites »), prêt à être
-  porté sur la vraie image lors de la migration ;
-- une convention de nommage de fichier définie dans `IMAGE_INVENTORY.csv`
-  (ex. `genie-civil-torrent-lue-riddes-01.avif`), en remplacement des noms
-  de type `IMG_7881.jpg`.
-
-Une fois les vraies photos disponibles, remplacer `PhotoPlaceholder` par
-`next/image` (déjà configuré pour AVIF/WebP dans `next.config.js`) avec
-`sizes`/`srcset` responsive, dimensions explicites et lazy loading (sauf
-image hero/LCP, à charger en priorité via `priority`).
+- **Texte alternatif** : chaque photo a une description de ce qu'on y voit
+  dans `src/data/photo-alts.ts`, complétée par le contexte de la page
+  (« …, Chalet à Ausserberg », « …, déneigement en Valais »). Toute nouvelle
+  photo doit y recevoir sa description.
+- **Noms de fichiers** parlants (`chantier-padel-riddes-3.webp`).
+- **Partage** (WhatsApp, Facebook, LinkedIn) : chaque page a son image
+  `og:image`, la photo de couverture de la page en JPEG 1200 × 630
+  (`public/photos/_og/`).
+- **Poids** : les photos existent en 640, 1080 px et en taille d'origine ;
+  le navigateur charge la plus petite suffisante (`src/lib/image-loader.js`).
+  Après l'ajout de photos : `python3 scripts/photos-variants.py`.
 
 ## Accessibilité des couleurs
 

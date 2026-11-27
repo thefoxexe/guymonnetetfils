@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { photoSrc } from "@/lib/photos";
+import { photoAlt, photoSrc } from "@/lib/photos";
 import { PhotoPlaceholder } from "./PhotoPlaceholder";
 
 const aspectClasses = {
@@ -18,6 +18,7 @@ export function Photo({
   slot,
   label,
   alt,
+  context,
   aspect = "video",
   tone = "light",
   layout = "center",
@@ -29,7 +30,10 @@ export function Photo({
   slot: string;
   /** Description de la photo attendue (aussi utilisée comme texte alternatif). */
   label: string;
+  /** Texte alternatif imposé ; sinon description de la photo + `context`. */
   alt?: string;
+  /** Contexte de la page (réalisation, domaine) ajouté à la description. */
+  context?: string;
   aspect?: keyof typeof aspectClasses;
   tone?: "light" | "dark";
   layout?: "center" | "corner" | "badge";
@@ -53,7 +57,7 @@ export function Photo({
     <div className={`${box} overflow-hidden bg-anthracite ${className}`}>
       <Image
         src={src}
-        alt={alt ?? label}
+        alt={alt ?? photoAlt(slot, context, label)}
         fill
         priority={priority}
         sizes={sizes}

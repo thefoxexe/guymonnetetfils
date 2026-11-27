@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Service } from "@/data/services";
+import { servicePhotoContext, type Service } from "@/data/services";
 import { Reveal } from "./Reveal";
 import { Photo, hasPhoto } from "./Photo";
 import { slots } from "@/lib/photos";
@@ -26,7 +26,7 @@ export function ServiceCard({ service }: { service: Service }) {
           <Photo
             slot={slot}
             label={service.heroImageLabel}
-            alt=""
+            context={servicePhotoContext(service)}
             aspect="fill"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             imageClassName="transition-transform duration-500 ease-editorial group-hover:scale-105"

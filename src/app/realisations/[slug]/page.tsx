@@ -8,11 +8,12 @@ import { PageHero } from "@/components/PageHero";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading, SectionLabel } from "@/components/SectionHeading";
 import { StatGrid } from "@/components/StatGrid";
-import { projects, getProjectBySlug } from "@/data/projects";
+import { projects, getProjectBySlug, projectPhotoContext } from "@/data/projects";
 import { projectDomains } from "@/lib/domains";
-import { services } from "@/data/services";
-import { buildMetadata } from "@/lib/seo";
-import { isTallPhoto, photoSrc, projectGallery, slots } from "@/lib/photos";
+import { services, servicePhotoContext } from "@/data/services";
+import { buildMetadata, projectJsonLd } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { isTallPhoto, photoAlt, photoSrc, projectGallery, slots } from "@/lib/photos";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -25,6 +26,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     title: project.seoTitle,
     description: project.seoDescription,
     path: `/realisations/${project.slug}/`,
+    imageSlot: slots.projectCover(project.slug),
   });
 }
 
@@ -36,6 +38,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const next = projects[(index + 1) % projects.length]!;
   const mobilizedServices = projectDomains(project);
   const categories = mobilizedServices.map((s) => s.name);
+  const photoContext = projectPhotoContext(project);
   // La photo de l'en-tête est aussi reprise à la fin de la galerie.
   const coverSrc = photoSrc(slots.projectCover(project.slug));
   const gallery = [
@@ -57,7 +60,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                   title={project.title}
                   images={gallery.map((image, i) => ({
                     src: image.src,
-                    alt: `${project.title}, photo ${i + 1}`,
+                    alt: photoAlt(image.slot, photoContext, `${project.title}, photo ${i + 1}`),
                     position: project.galleryFocus?.[i + 1],
                     tall: isTallPhoto(image.slot),
                   }))}
@@ -129,7 +132,12 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             ) : null}
           </dl>
         }
-        background={{ slot: slots.projectCover(project.slug), label: project.heroImageLabel, position: project.coverPosition }}
+        background={{
+          slot: slots.projectCover(project.slug),
+          label: project.heroImageLabel,
+          position: project.coverPosition,
+          context: photoContext,
+        }}
       />
 
       {/* 2. BANDEAU DE MARQUE */}
@@ -236,7 +244,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                     <Photo
                       slot={slots.serviceCover(service.slug)}
                       label={service.heroImageLabel}
-                      alt=""
+                      context={servicePhotoContext(service)}
                       aspect="fill"
                       sizes="240px"
                     />
@@ -276,7 +284,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <Photo
                 slot={slots.projectCover(next.slug)}
                 label={next.heroImageLabel}
-                alt=""
+                context={projectPhotoContext(next)}
                 aspect="fill"
                 sizes="280px"
                 imageClassName="transition-transform duration-500 ease-editorial group-hover:scale-105"
@@ -288,6 +296,18 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
       {/* 8. APPEL À L'ACTION */}
       <CtaBand title="Vous avez un projet ?" />
+
+      <JsonLd
+        data={projectJsonLd({
+          name: project.title,
+          description: project.seoDescription,
+          path: `/realisations/${project.slug}/`,
+          location: project.location,
+          year: project.year,
+          services: categories,
+          images: gallery.map((image) => image.src),
+        })}
+      />
     </>
   );
 }

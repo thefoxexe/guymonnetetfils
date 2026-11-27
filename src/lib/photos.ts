@@ -1,4 +1,6 @@
 import manifest from "@/data/photos-manifest.json";
+import sizes from "@/data/photos-sizes.json";
+import { photoAlts } from "@/data/photo-alts";
 
 /**
  * Emplacements photo du site. Chaque emplacement a un nom fixe ; une photo
@@ -10,10 +12,31 @@ import manifest from "@/data/photos-manifest.json";
  */
 const files = manifest as string[];
 
-export function photoSrc(slot: string): string | undefined {
+function photoFile(slot: string): string | undefined {
   // Le fichier peut être rangé dans un sous-dossier : seul son nom compte.
-  const file = files.find((path) => path.replace(/^.*\//, "").replace(/\.[^.]+$/, "") === slot);
+  return files.find((path) => path.replace(/^.*\//, "").replace(/\.[^.]+$/, "") === slot);
+}
+
+export function photoSrc(slot: string): string | undefined {
+  const file = photoFile(slot);
   return file ? `/photos/${file}` : undefined;
+}
+
+/** Largeur et hauteur de la photo, en pixels. */
+export function photoSize(slot: string): { width: number; height: number } | undefined {
+  const file = photoFile(slot);
+  const size = file ? (sizes as Record<string, number[] | null>)[file] : undefined;
+  return size && size.length === 2 ? { width: size[0]!, height: size[1]! } : undefined;
+}
+
+/**
+ * Texte alternatif d'une photo : sa description (src/data/photo-alts.ts)
+ * suivie du contexte de la page, ou `fallback` si elle n'est pas décrite.
+ */
+export function photoAlt(slot: string, context: string | undefined, fallback: string): string {
+  const description = photoAlts[slot];
+  if (!description) return fallback;
+  return context ? `${description}, ${context}` : description;
 }
 
 /** Nombre maximal de photos de galerie par réalisation. */
@@ -35,22 +58,12 @@ export const slots = {
 };
 
 /**
- * Photos verticales (souvent une personne au travail) : affichées en grand
- * dans les galeries, sur deux rangées de haut, sans être recadrées en paysage.
+ * Photo verticale (plus haute que large) : affichée en grand dans les
+ * galeries, sur deux rangées de haut, sans être recadrée en paysage.
  */
-const TALL_PHOTOS = new Set([
-  "domaine-maconnerie-1",
-  "domaine-maconnerie-2",
-  "domaine-amenagements-exterieurs-9",
-  "domaine-amenagements-exterieurs-10",
-  "domaine-pelles-araignees-2",
-  "domaine-genie-civil-17",
-  "chantier-chalet-ausserberg-1",
-  "chantier-chalet-ausserberg-2",
-]);
-
 export function isTallPhoto(slot: string): boolean {
-  return TALL_PHOTOS.has(slot);
+  const size = photoSize(slot);
+  return Boolean(size && size.height > size.width * 1.15);
 }
 
 /** Photos de galerie présentes pour une réalisation (chantier-<slug>-1, -2…). */

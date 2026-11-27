@@ -32,7 +32,7 @@ export function PageHero({
    * Photo de fond : emplacement photo nommé (voir src/lib/photos.ts) et,
    * en option, le cadrage (classe Tailwind object-position).
    */
-  background?: { slot: string; label: string; position?: string };
+  background?: { slot: string; label: string; position?: string; context?: string };
   size?: "lg" | "sm";
 }) {
   // Vraie photo : dégradé sombre côté texte et texte blanc, pour mettre la
@@ -49,6 +49,7 @@ export function PageHero({
           <Photo
             slot={background.slot}
             label={background.label}
+            context={background.context}
             aspect="fill"
             layout="badge"
             priority

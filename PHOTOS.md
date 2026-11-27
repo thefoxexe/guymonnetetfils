@@ -11,8 +11,12 @@ emplacement affiche « Photo à définir » avec le nom du fichier attendu.
    chantier ou par page (par exemple
    `public/photos/chantier-terrain-de-football-iserables/`). Seul le nom du
    fichier compte, le dossier sert à garder les photos rangées.
-3. Relancer `npm run build` (ou laisser Netlify redéployer) : la photo
-   remplace automatiquement l'emplacement. Aucun code à modifier.
+3. Lancer `python3 scripts/photos-variants.py` : il crée les versions
+   allégées (640 et 1080 px) et l'image de partage des couvertures.
+4. Décrire la photo dans `src/data/photo-alts.ts` (ce qu'on y voit, en
+   une phrase) : c'est son texte alternatif pour Google et l'accessibilité.
+5. Relancer `npm run build` (ou laisser l'hébergeur redéployer) : la photo
+   remplace automatiquement l'emplacement.
 
 Conseils : photos horizontales d'au moins 1600 px de large, compressées
 (moins de 500 Ko, idéalement en `.webp`). Pour les galeries des chantiers,

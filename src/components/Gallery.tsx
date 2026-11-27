@@ -203,7 +203,7 @@ export function Gallery({ images, title }: { images: GalleryImage[]; title: stri
             >
               <Image
                 src={image.src}
-                alt=""
+                alt={image.alt}
                 fill
                 sizes={i === 0 ? "(max-width: 640px) 100vw, 66vw" : "(max-width: 640px) 100vw, 33vw"}
                 className={`object-cover transition-transform duration-500 ease-editorial group-hover:scale-105 ${image.position ?? (image.tall ? "object-[center_30%]" : "object-center")}`}

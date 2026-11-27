@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { company } from "@/data/company";
+import ogImages from "@/data/photos-og.json";
+import { photoAlt, photoSize, photoSrc, slots } from "@/lib/photos";
 
 export function absoluteUrl(path: string): string {
   return new URL(path, company.siteUrl).toString();
@@ -9,9 +11,19 @@ export function buildMetadata(opts: {
   title: string;
   description: string;
   path: string;
-  imageLabel?: string;
+  /** Emplacement de la photo affichée au partage (WhatsApp, Facebook…) ; par défaut, celle de l'accueil. */
+  imageSlot?: string;
 }): Metadata {
   const url = absoluteUrl(opts.path);
+  const slot = opts.imageSlot && photoSrc(opts.imageSlot) ? opts.imageSlot : slots.homeCover;
+  const src = photoSrc(slot);
+  // Image de partage en JPEG 1200 × 630 si elle est prête, sinon la photo elle-même.
+  const og = src?.replace(/^\/photos\//, "").replace(/\.webp$/, ".jpg");
+  const shared = og && (ogImages as string[]).includes(og) ? { url: `/photos/_og/${og}`, width: 1200, height: 630 } : undefined;
+  const size = photoSize(slot);
+  const images = src
+    ? [{ ...(shared ?? { url: src, ...(size ?? {}) }), url: absoluteUrl(shared?.url ?? src), alt: photoAlt(slot, undefined, opts.title) }]
+    : undefined;
   return {
     title: opts.title,
     description: opts.description,
@@ -25,11 +37,13 @@ export function buildMetadata(opts: {
       siteName: company.name,
       locale: "fr_CH",
       type: "website",
+      images,
     },
     twitter: {
       card: "summary_large_image",
       title: opts.title,
       description: opts.description,
+      images: images?.map((image) => image.url),
     },
   };
 }
@@ -53,7 +67,19 @@ export function organizationJsonLd() {
     },
     telephone: company.phone.office,
     email: company.email,
+    founder: { "@type": "Person", name: company.founder },
+    sameAs: socialLinks(),
   };
+}
+
+function socialLinks(): string[] {
+  return [company.social.instagram].filter((link): link is string => Boolean(link));
+}
+
+/** URL absolue d'une photo, si elle existe. */
+function photoUrl(slot: string): string | undefined {
+  const src = photoSrc(slot);
+  return src ? absoluteUrl(src) : undefined;
 }
 
 export function localBusinessJsonLd() {
@@ -64,7 +90,11 @@ export function localBusinessJsonLd() {
     "@type": "GeneralContractor",
     "@id": `${company.siteUrl}/#localbusiness`,
     name: company.name,
-    image: absoluteUrl("/logo-guy-monnet-officiel.png"),
+    image: [photoUrl(slots.homeCover), absoluteUrl("/logo-guy-monnet-officiel.png")].filter(Boolean),
+    logo: absoluteUrl("/logo-guy-monnet-officiel.png"),
+    description:
+      "Entreprise familiale valaisanne depuis 1980 : génie civil, terrassement, transport, maçonnerie, aménagements extérieurs, démolition et déneigement à Riddes et dans tout le Valais.",
+    foundingDate: String(company.foundedYear),
     url: company.siteUrl,
     telephone: company.phone.office,
     email: company.email,
@@ -77,10 +107,10 @@ export function localBusinessJsonLd() {
       addressRegion: company.address.region,
       addressCountry: "CH",
     },
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: "Valais, Suisse",
-    },
+    areaServed: [
+      { "@type": "AdministrativeArea", name: "Valais, Suisse" },
+      { "@type": "City", name: "Riddes" },
+    ],
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -89,7 +119,7 @@ export function localBusinessJsonLd() {
         closes: "16:00",
       },
     ],
-    sameAs: [],
+    sameAs: socialLinks(),
   };
 }
 
@@ -121,6 +151,7 @@ export function serviceJsonLd(opts: {
   name: string;
   description: string;
   path: string;
+  images?: string[];
 }) {
   return {
     "@context": "https://schema.org",
@@ -129,6 +160,7 @@ export function serviceJsonLd(opts: {
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(opts.path),
+    ...(opts.images && opts.images.length > 0 ? { image: opts.images.map(absoluteUrl) } : {}),
     provider: {
       "@id": `${company.siteUrl}/#organization`,
     },
@@ -136,5 +168,32 @@ export function serviceJsonLd(opts: {
       "@type": "AdministrativeArea",
       name: "Valais, Suisse",
     },
+  };
+}
+
+/** Réalisation : chantier mené par l'entreprise, avec ses photos. */
+export function projectJsonLd(opts: {
+  name: string;
+  description: string;
+  path: string;
+  location: string;
+  year?: string;
+  services: string[];
+  images: string[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    inLanguage: "fr-CH",
+    ...(opts.images.length > 0 ? { image: opts.images.map(absoluteUrl) } : {}),
+    ...(opts.year && /^\d{4}$/.test(opts.year) ? { dateCreated: opts.year } : {}),
+    ...(opts.location && opts.location !== "?"
+      ? { locationCreated: { "@type": "Place", name: `${opts.location}, Valais, Suisse` } }
+      : {}),
+    keywords: opts.services.join(", "),
+    creator: { "@id": `${company.siteUrl}/#organization` },
   };
 }

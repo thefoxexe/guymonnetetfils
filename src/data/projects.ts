@@ -94,9 +94,9 @@ export const projects: Project[] = [
     amount: "?",
     highlights: ["Terrassement", "Enrochement", "Terrain de football"],
     summary: "Terrassement et enrochement le long du terrain de football d'Isérables.",
-    seoTitle: "Terrain de football d'Isérables : terrassement et enrochement | Guy Monnet & Fils",
+    seoTitle: "Terrain de foot d'Isérables : enrochement | Guy Monnet & Fils",
     seoDescription:
-      "Terrain de football d'Isérables : travaux de terrassement et d'enrochement réalisés par Guy Monnet & Fils SA.",
+      "Terrain de football d'Isérables : terrassement du talus et enrochement le long du terrain, réalisés en 2026 par Guy Monnet & Fils SA, Riddes.",
     heroImageLabel: "Vue d'ensemble du chantier du terrain de football d'Isérables",
     coverPosition: "object-[center_58%]",
     context: ["? Description du chantier à compléter."],
@@ -119,9 +119,9 @@ export const projects: Project[] = [
     client: "?",
     highlights: ["Maçonnerie", "Murs en béton", "Terrassement", "Ausserberg"],
     summary: "Maçonnerie et murs en béton pour un chalet à Ausserberg.",
-    seoTitle: "Chalet à Ausserberg : maçonnerie et béton | Guy Monnet & Fils",
+    seoTitle: "Chalet à Ausserberg : maçonnerie | Guy Monnet & Fils",
     seoDescription:
-      "Chalet à Ausserberg : terrassement, coffrage et bétonnage des murs en 2026, par Guy Monnet & Fils SA.",
+      "Chalet à Ausserberg : terrassement de la fouille, coffrage et bétonnage des murs en béton armé, réalisés en 2026 par Guy Monnet & Fils SA.",
     heroImageLabel: "Le chalet d'Ausserberg vu du ciel",
     context: [
       "Travaux de maçonnerie pour un chalet à Ausserberg, réalisés en 2026.",
@@ -146,7 +146,7 @@ export const projects: Project[] = [
     amount: "?",
     highlights: ["Terrassement", "Radier", "Murs en béton armé", "Escaliers en béton"],
     summary: "Terrassement et gros œuvre en béton armé d'un chalet à La Tzoumaz, jusqu'aux escaliers extérieurs.",
-    seoTitle: "Chalet à La Tzoumaz : terrassement et maçonnerie | Guy Monnet & Fils",
+    seoTitle: "Chalet à La Tzoumaz : maçonnerie | Guy Monnet & Fils",
     seoDescription:
       "Chalet à La Tzoumaz : terrassement, radier, murs et dalles en béton armé et escaliers extérieurs, réalisés par Guy Monnet & Fils SA.",
     heroImageLabel: "Bétonnage du chalet au coucher du soleil, à La Tzoumaz",
@@ -172,7 +172,7 @@ export const projects: Project[] = [
     amount: "?",
     highlights: ["Chambre de captage", "Béton héliporté", "Fouille de 800 m", "Pelle araignée"],
     summary: "Chambre de captage en béton armé en montagne, bétonnée à l'hélicoptère, et fouille de 800 m pour la conduite.",
-    seoTitle: "Chambre de captage d'Ovronnaz : maçonnerie et génie civil | Guy Monnet & Fils",
+    seoTitle: "Chambre de captage d'Ovronnaz | Guy Monnet & Fils",
     seoDescription:
       "Chambre de captage à Ovronnaz : chambre en béton armé bétonnée à l'hélicoptère, fouille de 800 m et pose de conduite en montagne, par Guy Monnet & Fils SA.",
     heroImageLabel: "La fouille de la conduite dans la vallée, au-dessus d'Ovronnaz",
@@ -203,7 +203,7 @@ export const projects: Project[] = [
     amount: "?",
     highlights: ["Terrassement", "Béton armé", "150 m³ de béton", "20 t d'armatures"],
     summary: "Terrassement et dalle en béton armé pour les terrains de padel de Riddes.",
-    seoTitle: "Padel de Riddes : terrassement et béton armé | Guy Monnet & Fils",
+    seoTitle: "Padel de Riddes : terrassement et béton | Guy Monnet & Fils",
     seoDescription:
       "Padel de Riddes : terrassement et dalle en béton armé taloché, 150 m³ de béton et 20 tonnes d'armatures, réalisés par Guy Monnet & Fils SA.",
     heroImageLabel: "Bétonnage de la dalle du padel de Riddes",
@@ -231,9 +231,9 @@ export const projects: Project[] = [
     client: "?",
     highlights: ["Terrassement", "Plateforme", "Riddes"],
     summary: "Terrassement pour la halle Favre à Riddes.",
-    seoTitle: "Halle Favre : terrassement | Guy Monnet & Fils",
+    seoTitle: "Halle Favre à Riddes : terrassement | Guy Monnet & Fils",
     seoDescription:
-      "Halle Favre à Riddes : terrassement et préparation de la plateforme, réalisés par Guy Monnet & Fils SA en 2023.",
+      "Halle Favre à Riddes : terrassement et préparation de la plateforme de la halle, réalisés en 2023 par Guy Monnet & Fils SA, entreprise de Riddes.",
     heroImageLabel: "La halle Favre terminée",
     context: [
       "Travaux de terrassement pour la halle Favre à Riddes, réalisés en 2023.",
@@ -288,7 +288,7 @@ export const projects: Project[] = [
     summary: "Chambre de captage en montagne, 600 m de conduite d'eau potable et minage du rocher.",
     seoTitle: "Chambre de récolte des eaux, Leytron | Guy Monnet & Fils",
     seoDescription:
-      "Chambre de récolte des eaux pour la commune de Leytron : minage du rocher, 90 m³ de béton héliporté et 600 m de conduite en fonte Ø 400 mm, juillet à septembre 2024.",
+      "Chambre de récolte des eaux à Leytron : minage du rocher, 90 m³ de béton héliporté et 600 m de conduite en fonte Ø 400 mm, en 2024.",
     heroImageLabel: "Construction de la chambre de captage en montagne",
     context: [
       "Pour la commune de Leytron, nous avons construit une chambre de récolte des eaux de juillet à septembre 2024, sous la direction des travaux du bureau Hollinger.",
@@ -323,7 +323,7 @@ export const projects: Project[] = [
     summary: "Réfection complète d'un parking P+R : fondation, canalisations, bassin d'infiltration et enrobés.",
     seoTitle: "Parking P+R CFF : génie civil | Guy Monnet & Fils",
     seoDescription:
-      "Parking P+R pour CarPostal et les CFF : décapage, fondation en grave non gélive, canalisations, bassin d'infiltration, bordures et enrobés en trois couches, mai à juillet 2024.",
+      "Parking P+R pour CarPostal et les CFF : fondation en grave, canalisations, bassin d'infiltration, bordures et enrobés en trois couches, en 2024.",
     heroImageLabel: "Le parking P+R terminé, marquage au sol",
     context: [
       "Pour CarPostal et les CFF, nous avons refait un parking P+R de mai à juillet 2024, sous la direction des travaux du bureau Sollertia.",
@@ -357,7 +357,7 @@ export const projects: Project[] = [
     summary: "Deuxième étape de la réfection des infrastructures de la rue des Artisans, giratoires et îlots compris.",
     seoTitle: "Rue des Artisans, étape 2, Riddes | Guy Monnet & Fils",
     seoDescription:
-      "Rue des Artisans à Riddes, étape 2 : réfection complète des réseaux (eaux usées, eaux claires, eau potable, Swisscom, chauffage à distance), bordures, giratoires et enrobé, mai à novembre 2023.",
+      "Rue des Artisans à Riddes, étape 2 : réfection complète des réseaux souterrains, bordures, giratoires et enrobé, de mai à novembre 2023.",
     heroImageLabel: "Fouilles et réseaux dans la rue des Artisans",
     context: [
       "Après l'étape 1 en 2022, la commune de Riddes nous a confié la suite de la réfection de la rue des Artisans, de mai à novembre 2023, sous la direction des travaux de BTI.",
@@ -386,7 +386,7 @@ export const projects: Project[] = [
     summary: "Réfection complète des réseaux souterrains et de la chaussée de la rue des Artisans.",
     seoTitle: "Rue des Artisans, étape 1, Riddes | Guy Monnet & Fils",
     seoDescription:
-      "Rue des Artisans à Riddes, étape 1 : remplacement des conduites d'eau potable, d'électricité, d'éclairage, d'égout et de chauffage à distance, bordures et chaussée, mai à novembre 2022.",
+      "Rue des Artisans à Riddes, étape 1 : remplacement des conduites et réseaux souterrains, bordures et chaussée, de mai à novembre 2022.",
     heroImageLabel: "Pose des conduites de chauffage à distance",
     context: [
       "Pour la commune de Riddes, nous avons refait de mai à novembre 2022 l'ensemble des infrastructures de la rue des Artisans, sous la direction des travaux de BTI.",
@@ -414,7 +414,7 @@ export const projects: Project[] = [
       "Création d'un étang pilote pour la biodiversité alpine, dans le cadre du projet ACCLIMaé mené par la HEPIA Genève / HES-SO.",
     seoTitle: "Les Larmes du Fou : génie civil environnemental | Guy Monnet",
     seoDescription:
-      "Création d'un étang pilote sur l'alpage de Balavaux (Isérables), dans le cadre du projet ACCLIMaé de la HEPIA Genève / HES-SO. Excavation et étanchéité par Guy Monnet & Fils.",
+      "Étang pilote sur l'alpage de Balavaux (Isérables) pour le projet ACCLIMaé de la HEPIA Genève : excavation et étanchéité par Guy Monnet & Fils.",
     heroImageLabel: "L'étang pilote sur l'alpage de Balavaux",
     context: [
       "Le projet Les Larmes du Fou est lié au projet ACCLIMaé, piloté par l'Institut Terre-Nature-Environnement de la HEPIA Genève / HES-SO, qui étudie la biodiversité alpine menacée par le réchauffement climatique.",
@@ -434,7 +434,7 @@ export const projects: Project[] = [
     location: "La Tzoumaz",
     summary:
       "Travaux de génie civil et de maçonnerie pour l'aménagement du Sentier des Sens, à proximité du Bisse de Saxon.",
-    seoTitle: "Sentier des Sens à La Tzoumaz : travaux réalisés | Guy Monnet",
+    seoTitle: "Sentier des Sens, La Tzoumaz | Guy Monnet & Fils",
     seoDescription:
       "Sentier des Sens à La Tzoumaz, le long du Bisse de Saxon : travaux de génie civil et construction d'un pont en béton apparent par Guy Monnet & Fils.",
     heroImageLabel: "Le pont en béton du Sentier des Sens",
@@ -489,6 +489,11 @@ export const futureProjects = [
   "Route agricole de Teur, commune d'Isérables",
   "Cycle d'orientation de Leytron",
 ];
+
+/** Contexte ajouté au texte alternatif des photos d'une réalisation. */
+export function projectPhotoContext(project: Project): string {
+  return project.title.includes(project.location) ? project.title : `${project.title}, ${project.location}`;
+}
 
 export function getProjectBySlug(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

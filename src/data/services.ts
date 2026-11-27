@@ -359,7 +359,7 @@ export const services: Service[] = [
     bandItems: ["Berges", "Dangers naturels", "Interventions en rivière"],
     seoTitle: "Travaux et aménagement de cours d'eau en Valais | Guy Monnet",
     seoDescription:
-      "Guy Monnet & Fils participe à des projets pluridisciplinaires d'aménagement de cours d'eau en Valais, entre protection contre les dangers naturels et ingénierie.",
+      "Guy Monnet & Fils participe à des projets d'aménagement de cours d'eau en Valais, entre protection contre les dangers naturels et ingénierie.",
     heroImageLabel: "Aménagement de berges ou ouvrage en rivière",
     intro: [
       "Nous travaillons sur des projets d'aménagement de cours d'eau : protection contre les dangers naturels, berges, ouvrages en rivière.",
@@ -400,6 +400,11 @@ export const services: Service[] = [
     zoneIntervention: "La Tzoumaz et l'ensemble du Valais.",
   },
 ];
+
+/** Contexte ajouté au texte alternatif des photos d'un domaine. */
+export function servicePhotoContext(service: Service): string {
+  return `${service.name.toLowerCase()} en Valais`;
+}
 
 export function getServiceBySlug(slug: string): Service | undefined {
   return services.find((s) => s.slug === slug);

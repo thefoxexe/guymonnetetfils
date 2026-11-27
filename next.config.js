@@ -10,9 +10,13 @@ const nextConfig = {
   // README.md pour le détail de l'erreur de build rencontrée).
   output: "export",
   images: {
-    // L'optimisation d'image à la volée de Next.js nécessite un serveur ;
-    // en export statique, les images sont servies telles quelles.
-    unoptimized: true,
+    // L'optimisation d'image à la volée de Next.js nécessite un serveur : en
+    // export statique, un chargeur maison choisit parmi les versions allégées
+    // déjà prêtes (src/lib/image-loader.js), pour des pages plus légères.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.js",
+    deviceSizes: [640, 1080, 1600],
+    imageSizes: [320],
   },
 };
 

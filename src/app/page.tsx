@@ -13,7 +13,7 @@ import { StatGrid } from "@/components/StatGrid";
 import { ValaisMap } from "@/components/ValaisMap";
 import { company, depotDirectionsUrl } from "@/data/company";
 import { services } from "@/data/services";
-import { projects } from "@/data/projects";
+import { projectPhotoContext, projects } from "@/data/projects";
 import { projectDomainNames } from "@/lib/domains";
 import { slots } from "@/lib/photos";
 import { buildMetadata } from "@/lib/seo";
@@ -47,6 +47,7 @@ export default function HomePage() {
         background={{
           slot: slots.homeCover,
           label: "Grande photo d'accueil : un camion ou une machine Guy Monnet & Fils sur un chantier",
+          context: "chantier de Guy Monnet & Fils SA",
           position: "object-[center_62%]",
         }}
       />
@@ -109,6 +110,7 @@ export default function HomePage() {
               <Photo
                 slot={slots.projectCover(featuredProject.slug)}
                 label={featuredProject.heroImageLabel}
+                context={projectPhotoContext(featuredProject)}
                 aspect="video"
                   />
               {featuredProject.year ? (

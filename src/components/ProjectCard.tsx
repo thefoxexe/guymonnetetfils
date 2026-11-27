@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { Project } from "@/data/projects";
+import { projectPhotoContext, type Project } from "@/data/projects";
 import { projectDomainNames } from "@/lib/domains";
 import { Photo } from "./Photo";
 import { slots } from "@/lib/photos";
@@ -12,6 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <Photo
           slot={slots.projectCover(project.slug)}
           label={project.heroImageLabel}
+          context={projectPhotoContext(project)}
           aspect="video"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           imageClassName="transition-transform duration-500 ease-editorial group-hover:scale-105"
